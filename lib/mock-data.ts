@@ -4,12 +4,12 @@ export const tournamentData = {
   tagline: "Where Passion Meets Victory",
   champion: {
     name: "Phoenix United",
-    logo: "🔥",
+    logo: "Flame",
     photo: "/images/champion.jpg"
   },
   runnerUp: {
     name: "Thunder Strikers",
-    logo: "⚡",
+    logo: "Zap",
     photo: "/images/runner-up.jpg"
   },
   statistics: {
@@ -24,7 +24,7 @@ export const teams = [
   {
     id: 1,
     name: "Phoenix United",
-    logo: "🔥",
+    logo: "Flame",
     captain: "Alex Thompson",
     founded: 2018,
     wins: 12,
@@ -43,7 +43,7 @@ export const teams = [
   {
     id: 2,
     name: "Thunder Strikers",
-    logo: "⚡",
+    logo: "Zap",
     captain: "James Smith",
     founded: 2019,
     wins: 11,
@@ -62,7 +62,7 @@ export const teams = [
   {
     id: 3,
     name: "Dragon Force",
-    logo: "🐉",
+    logo: "Swords",
     captain: "Kevin Lee",
     founded: 2017,
     wins: 10,
@@ -81,7 +81,7 @@ export const teams = [
   {
     id: 4,
     name: "Silver Eagles",
-    logo: "🦅",
+    logo: "Bird",
     captain: "Robert Clark",
     founded: 2020,
     wins: 9,
@@ -100,7 +100,7 @@ export const teams = [
   {
     id: 5,
     name: "Lion Kings",
-    logo: "🦁",
+    logo: "Crown",
     captain: "William Martinez",
     founded: 2016,
     wins: 8,
@@ -220,12 +220,12 @@ export const tournamentHistory = [
 ];
 
 export const awards = [
-  { title: "Champion", team: "Phoenix United", logo: "🥇", color: "from-yellow-500 to-orange-500" },
-  { title: "Runner-up", team: "Thunder Strikers", logo: "🥈", color: "from-gray-400 to-gray-600" },
-  { title: "Top Scorer", player: "Marcus Johnson", logo: "⚽", color: "from-green-500 to-emerald-600" },
-  { title: "Best Goalkeeper", player: "Alex Thompson", logo: "🧤", color: "from-blue-500 to-cyan-600" },
-  { title: "Player of the Tournament", player: "Marcus Johnson", logo: "⭐", color: "from-purple-500 to-pink-600" },
-  { title: "Young Player of the Tournament", player: "Jake Davis", logo: "🌟", color: "from-orange-400 to-red-500" },
+  { title: "Champion", team: "Phoenix United", logo: "Trophy", color: "from-yellow-500 to-orange-500" },
+  { title: "Runner-up", team: "Thunder Strikers", logo: "Medal", color: "from-gray-400 to-gray-600" },
+  { title: "Top Scorer", player: "Marcus Johnson", logo: "Target", color: "from-green-500 to-emerald-600" },
+  { title: "Best Goalkeeper", player: "Alex Thompson", logo: "Hand", color: "from-blue-500 to-cyan-600" },
+  { title: "Player of the Tournament", player: "Marcus Johnson", logo: "Star", color: "from-purple-500 to-pink-600" },
+  { title: "Young Player of the Tournament", player: "Jake Davis", logo: "Sparkles", color: "from-orange-400 to-red-500" },
 ];
 
 export const galleryImages = [

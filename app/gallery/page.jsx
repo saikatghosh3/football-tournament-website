@@ -4,6 +4,8 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { galleryImages } from '@/lib/mock-data';
 import { useState } from 'react';
+import Image from 'next/image';
+import { X } from 'lucide-react';
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -27,7 +29,7 @@ export default function GalleryPage() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
               Tournament <span className="text-accent">Gallery</span>
             </h1>
             <p className="text-lg text-muted-foreground">
@@ -43,8 +45,8 @@ export default function GalleryPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-4 py-2 rounded-lg font-semibold transition-all ${
                   selectedCategory === cat.id
-                    ? 'bg-accent text-white'
-                    : 'bg-secondary text-muted-foreground hover:text-white'
+                    ? 'bg-accent text-accent-foreground'
+                    : 'bg-secondary text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {cat.name}
@@ -60,23 +62,24 @@ export default function GalleryPage() {
                 onClick={() => setSelectedImage(image)}
                 className="group cursor-pointer relative h-64 bg-secondary rounded-lg overflow-hidden border border-border hover:border-accent transition-all"
               >
-                {/* Image Placeholder */}
-                <div className="w-full h-full bg-gradient-to-br from-accent/20 to-primary/20 flex items-center justify-center">
-                  <div className="text-center">
-                    <p className="text-4xl mb-2">📷</p>
-                    <p className="text-muted-foreground text-sm">{image.title}</p>
-                  </div>
-                </div>
+                {/* Next.js Image */}
+                <Image
+                  src={image.image}
+                  alt={image.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
 
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center z-10">
                   <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                    <p className="text-white font-semibold text-center">{image.title}</p>
+                    <p className="text-white font-semibold text-center drop-shadow-lg">{image.title}</p>
                   </div>
                 </div>
 
                 {/* Category Badge */}
-                <div className="absolute top-2 right-2 bg-accent/80 px-3 py-1 rounded-full text-xs font-semibold text-white capitalize">
+                <div className="absolute top-2 right-2 bg-accent/80 px-3 py-1 rounded-full text-xs font-semibold text-accent-foreground capitalize z-10">
                   {image.category}
                 </div>
               </div>
@@ -90,24 +93,31 @@ export default function GalleryPage() {
               onClick={() => setSelectedImage(null)}
             >
               <div
-                className="bg-gradient-to-br from-secondary to-background border border-border rounded-lg p-8 max-w-2xl w-full max-h-[90vh] overflow-auto"
+                className="bg-gradient-to-br from-secondary to-background border border-border rounded-lg p-8 max-w-3xl w-full max-h-[90vh] overflow-auto"
                 onClick={e => e.stopPropagation()}
               >
                 {/* Close Button */}
                 <button
                   onClick={() => setSelectedImage(null)}
-                  className="float-right text-muted-foreground hover:text-accent transition-colors"
+                  className="float-right text-muted-foreground hover:text-accent transition-colors text-xl font-bold"
                 >
-                  ✕
+                   <X className="w-5 h-5" />
                 </button>
 
                 {/* Image */}
-                <div className="w-full h-64 bg-gradient-to-br from-accent/20 to-primary/20 rounded-lg flex items-center justify-center mb-4">
-                  <p className="text-6xl">📷</p>
+                <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden mb-6">
+                  <Image
+                    src={selectedImage.image}
+                    alt={selectedImage.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    className="object-cover"
+                    priority
+                  />
                 </div>
 
                 {/* Details */}
-                <h2 className="text-2xl font-bold text-white mb-2">{selectedImage.title}</h2>
+                <h2 className="text-2xl font-bold text-foreground mb-2">{selectedImage.title}</h2>
                 <p className="text-muted-foreground mb-4">
                   Category: <span className="text-accent capitalize">{selectedImage.category}</span>
                 </p>

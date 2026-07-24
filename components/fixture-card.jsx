@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { teams } from '@/lib/mock-data';
+import { getIcon } from '@/lib/icons';
+import { Calendar } from 'lucide-react';
 
 export default function FixtureCard({ fixture }) {
   const homeTeam = teams.find(t => t.id === fixture.homeTeamId);
@@ -28,8 +30,8 @@ export default function FixtureCard({ fixture }) {
           <div className="flex items-center gap-4">
             {/* Home Team */}
             <div className="flex-1 text-center">
-              <span className="text-3xl block mb-2">{homeTeam?.logo}</span>
-              <p className="text-sm font-semibold text-white group-hover:text-accent transition-colors truncate">
+              <div className="flex justify-center mb-2">{getIcon(homeTeam?.logo, { className: "w-8 h-8 text-accent" })}</div>
+              <p className="text-sm font-semibold text-foreground group-hover:text-accent transition-colors truncate">
                 {homeTeam?.name}
               </p>
             </div>
@@ -42,8 +44,8 @@ export default function FixtureCard({ fixture }) {
 
             {/* Away Team */}
             <div className="flex-1 text-center">
-              <span className="text-3xl block mb-2">{awayTeam?.logo}</span>
-              <p className="text-sm font-semibold text-white group-hover:text-accent transition-colors truncate">
+              <div className="flex justify-center mb-2">{getIcon(awayTeam?.logo, { className: "w-8 h-8 text-accent" })}</div>
+              <p className="text-sm font-semibold text-foreground group-hover:text-accent transition-colors truncate">
                 {awayTeam?.name}
               </p>
             </div>
@@ -52,7 +54,7 @@ export default function FixtureCard({ fixture }) {
           {/* Status Badge */}
           <div className="mt-4 pt-4 border-t border-border/50">
             <span className="inline-block px-3 py-1 bg-accent/20 text-accent text-xs font-semibold rounded-full">
-              {fixture.status === 'upcoming' ? '📅 Upcoming' : 'Scheduled'}
+              {fixture.status === 'upcoming' ? <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> Upcoming</span> : 'Scheduled'}
             </span>
           </div>
         </div>

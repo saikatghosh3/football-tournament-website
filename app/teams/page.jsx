@@ -29,7 +29,7 @@ export default function TeamsPage() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
               All <span className="text-accent">Teams</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
@@ -43,8 +43,8 @@ export default function TeamsPage() {
               onClick={() => setSortBy('points')}
               className={`px-4 py-2 rounded-lg font-semibold transition-all ${
                 sortBy === 'points'
-                  ? 'bg-accent text-white'
-                  : 'bg-secondary text-muted-foreground hover:text-white'
+                  ? 'bg-accent text-accent-foreground'
+                  : 'bg-secondary text-muted-foreground hover:text-foreground'
               }`}
             >
               By Points
@@ -53,8 +53,8 @@ export default function TeamsPage() {
               onClick={() => setSortBy('wins')}
               className={`px-4 py-2 rounded-lg font-semibold transition-all ${
                 sortBy === 'wins'
-                  ? 'bg-accent text-white'
-                  : 'bg-secondary text-muted-foreground hover:text-white'
+                  ? 'bg-accent text-accent-foreground'
+                  : 'bg-secondary text-muted-foreground hover:text-foreground'
               }`}
             >
               By Wins
@@ -63,8 +63,8 @@ export default function TeamsPage() {
               onClick={() => setSortBy('name')}
               className={`px-4 py-2 rounded-lg font-semibold transition-all ${
                 sortBy === 'name'
-                  ? 'bg-accent text-white'
-                  : 'bg-secondary text-muted-foreground hover:text-white'
+                  ? 'bg-accent text-accent-foreground'
+                  : 'bg-secondary text-muted-foreground hover:text-foreground'
               }`}
             >
               By Name

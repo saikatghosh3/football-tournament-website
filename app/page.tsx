@@ -6,6 +6,8 @@ import TeamCard from '@/components/team-card';
 import FixtureCard from '@/components/fixture-card';
 import Link from 'next/link';
 import { tournamentData, teams, fixtures, awards } from '@/lib/mock-data';
+import { CircleDot, Trophy, Medal, Target } from 'lucide-react';
+import { getIcon } from '@/lib/icons';
 
 export default function Home() {
   const upcomingFixtures = fixtures.slice(0, 3);
@@ -23,8 +25,8 @@ export default function Home() {
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl">
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-6xl">⚽</span>
-                <h1 className="text-5xl md:text-7xl font-bold text-white">
+                <CircleDot className="w-16 h-16 text-accent" />
+                <h1 className="text-5xl md:text-7xl font-bold text-foreground">
                   Community Football <span className="text-accent">Championship</span>
                 </h1>
               </div>
@@ -32,19 +34,19 @@ export default function Home() {
                 {tournamentData.tagline}
               </p>
               <p className="text-lg text-muted-foreground mb-8">
-                Season {tournamentData.season} • {tournamentData.statistics.totalMatches} Matches • {tournamentData.statistics.totalGoals} Goals
+                Season {tournamentData.season} &bull; {tournamentData.statistics.totalMatches} Matches &bull; {tournamentData.statistics.totalGoals} Goals
               </p>
 
               <div className="flex gap-4 flex-wrap">
                 <Link
                   href="/teams"
-                  className="px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-all transform hover:scale-105"
+                  className="px-6 py-3 bg-accent text-accent-foreground font-semibold rounded-lg hover:bg-accent/90 transition-all transform hover:scale-105"
                 >
                   Explore Teams
                 </Link>
                 <Link
                   href="/standings"
-                  className="px-6 py-3 bg-secondary text-white font-semibold rounded-lg hover:bg-secondary/80 transition-colors border border-border"
+                  className="px-6 py-3 bg-secondary text-secondary-foreground font-semibold rounded-lg hover:bg-secondary/80 transition-colors border border-border"
                 >
                   View Standings
                 </Link>
@@ -89,7 +91,7 @@ export default function Home() {
         <section className="py-20">
           <div className="container mx-auto px-4">
             <div className="flex justify-between items-center mb-12">
-              <h2 className="text-4xl font-bold text-white">
+              <h2 className="text-4xl font-bold text-foreground">
                 Upcoming <span className="text-accent">Fixtures</span>
               </h2>
               <Link href="/fixtures" className="text-accent hover:text-primary transition-colors font-semibold">
@@ -108,31 +110,31 @@ export default function Home() {
         {/* Championship Winners */}
         <section className="py-20 border-t border-border">
           <div className="container mx-auto px-4">
-            <h2 className="text-4xl font-bold text-white mb-12 text-center">
+            <h2 className="text-4xl font-bold text-foreground mb-12 text-center">
               <span className="text-accent">Season {tournamentData.season}</span> Winners
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto">
               {/* Runner-up */}
               <div className="text-center">
-                <p className="text-4xl mb-4">🥈</p>
-                <h3 className="text-2xl font-bold text-white mb-2">Runner-Up</h3>
+                <div className="flex justify-center mb-4"><Medal className="w-10 h-10 text-muted-foreground" /></div>
+                <h3 className="text-2xl font-bold text-foreground mb-2">Runner-Up</h3>
                 <p className="text-lg text-accent font-semibold mb-2">{tournamentData.runnerUp.name}</p>
-                <p className="text-muted-foreground">{tournamentData.runnerUp.logo}</p>
+                {getIcon(tournamentData.runnerUp.logo, { className: "w-6 h-6 text-accent mx-auto" })}
               </div>
 
               {/* Champion */}
               <div className="text-center transform scale-110 md:scale-100">
-                <p className="text-5xl mb-4 animate-bounce">🥇</p>
+                <div className="flex justify-center mb-4"><Trophy className="w-12 h-12 text-accent" /></div>
                 <h3 className="text-3xl font-bold text-accent mb-2">CHAMPION</h3>
-                <p className="text-2xl text-white font-bold mb-2">{tournamentData.champion.name}</p>
-                <div className="text-6xl">{tournamentData.champion.logo}</div>
+                <p className="text-2xl text-foreground font-bold mb-2">{tournamentData.champion.name}</p>
+                {getIcon(tournamentData.champion.logo, { className: "w-10 h-10 text-accent mx-auto" })}
               </div>
 
               {/* Top Scorer */}
               <div className="text-center">
-                <p className="text-4xl mb-4">⚽</p>
-                <h3 className="text-2xl font-bold text-white mb-2">Top Scorer</h3>
+                <div className="flex justify-center mb-4"><Target className="w-10 h-10 text-accent" /></div>
+                <h3 className="text-2xl font-bold text-foreground mb-2">Top Scorer</h3>
                 <p className="text-lg text-accent font-semibold">{tournamentData.statistics.topScorer}</p>
                 <p className="text-muted-foreground text-sm mt-2">Golden Boot Winner</p>
               </div>
@@ -144,7 +146,7 @@ export default function Home() {
         <section className="py-20">
           <div className="container mx-auto px-4">
             <div className="flex justify-between items-center mb-12">
-              <h2 className="text-4xl font-bold text-white">
+              <h2 className="text-4xl font-bold text-foreground">
                 Featured <span className="text-accent">Teams</span>
               </h2>
               <Link href="/teams" className="text-accent hover:text-primary transition-colors font-semibold">
@@ -163,7 +165,7 @@ export default function Home() {
         {/* Awards Section */}
         <section className="py-20 border-t border-border">
           <div className="container mx-auto px-4">
-            <h2 className="text-4xl font-bold text-white mb-12 text-center">
+            <h2 className="text-4xl font-bold text-foreground mb-12 text-center">
               Tournament <span className="text-accent">Awards</span>
             </h2>
 
@@ -173,8 +175,8 @@ export default function Home() {
                   key={index}
                   className="bg-gradient-to-br from-secondary to-background border border-border rounded-lg p-6 text-center hover:border-accent transition-all hover:shadow-lg hover:shadow-accent/20"
                 >
-                  <p className="text-4xl mb-3">{award.logo}</p>
-                  <h3 className="font-bold text-white mb-2">{award.title}</h3>
+                  <div className="flex justify-center mb-3 text-accent">{getIcon(award.logo, { className: "w-8 h-8" })}</div>
+                  <h3 className="font-bold text-foreground mb-2">{award.title}</h3>
                   <p className="text-sm text-accent">
                     {award.player || award.team}
                   </p>
@@ -187,7 +189,7 @@ export default function Home() {
         {/* CTA Section */}
         <section className="py-20 bg-gradient-to-r from-accent/20 to-primary/20 border-t border-border">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Want to Learn More?
             </h2>
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -196,19 +198,19 @@ export default function Home() {
             <div className="flex gap-4 justify-center flex-wrap">
               <Link
                 href="/rankings"
-                className="px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-all transform hover:scale-105"
+                className="px-6 py-3 bg-accent text-accent-foreground font-semibold rounded-lg hover:bg-accent/90 transition-all transform hover:scale-105"
               >
                 Player Rankings
               </Link>
               <Link
                 href="/history"
-                className="px-6 py-3 bg-secondary text-white font-semibold rounded-lg hover:bg-secondary/80 transition-colors border border-border"
+                className="px-6 py-3 bg-secondary text-secondary-foreground font-semibold rounded-lg hover:bg-secondary/80 transition-colors border border-border"
               >
                 Tournament History
               </Link>
               <Link
                 href="/results"
-                className="px-6 py-3 bg-secondary text-white font-semibold rounded-lg hover:bg-secondary/80 transition-colors border border-border"
+                className="px-6 py-3 bg-secondary text-secondary-foreground font-semibold rounded-lg hover:bg-secondary/80 transition-colors border border-border"
               >
                 Match Results
               </Link>

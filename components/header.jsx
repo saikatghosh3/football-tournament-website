@@ -2,6 +2,9 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { Menu, X, CircleDot } from 'lucide-react';
+import ThemeToggle from '@/components/theme-toggle';
+import NewsTicker from '@/components/news-ticker';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -24,9 +27,9 @@ export default function Header() {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-4xl">⚽</span>
+            <CircleDot className="w-8 h-8 text-accent" />
             <div className="hidden sm:block">
-              <h1 className="text-xl font-bold text-white group-hover:text-accent transition-colors">
+              <h1 className="text-xl font-bold text-foreground group-hover:text-accent transition-colors">
                 Community Football
               </h1>
               <p className="text-xs text-muted-foreground">Championship 2024</p>
@@ -44,28 +47,26 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <div className="ml-1">
+              <ThemeToggle />
+            </div>
           </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 hover:bg-secondary/50 rounded-md transition-colors"
-            aria-label="Toggle menu"
-          >
-            <svg
-              className="w-6 h-6 text-accent"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          {/* Mobile: Theme Toggle + Hamburger */}
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="p-2 hover:bg-secondary/50 rounded-md transition-colors"
+              aria-label="Toggle menu"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d={isMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'}
-              />
-            </svg>
-          </button>
+              {isMenuOpen ? (
+                <X className="w-6 h-6 text-accent" />
+              ) : (
+                <Menu className="w-6 h-6 text-accent" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
@@ -84,6 +85,7 @@ export default function Header() {
           </nav>
         )}
       </div>
+      <NewsTicker />
     </header>
   );
 }

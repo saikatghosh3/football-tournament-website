@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { getIcon } from '@/lib/icons';
 
 export default function TeamCard({ team }) {
   return (
@@ -10,9 +11,9 @@ export default function TeamCard({ team }) {
           <div className="flex flex-col h-full">
             {/* Team Logo and Name */}
             <div className="flex items-center gap-4 mb-4">
-              <span className="text-5xl">{team.logo}</span>
+              <div className="w-12 h-12 flex items-center justify-center">{getIcon(team.logo, { className: "w-8 h-8 text-accent" })}</div>
               <div className="flex-1">
-                <h3 className="text-lg font-bold text-white group-hover:text-accent transition-colors">
+                <h3 className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">
                   {team.name}
                 </h3>
                 <p className="text-sm text-muted-foreground">Captain: {team.captain}</p>
@@ -29,15 +30,15 @@ export default function TeamCard({ team }) {
               </div>
               <div className="bg-background/50 rounded p-3 border border-border/50">
                 <p className="text-xs text-muted-foreground">Wins</p>
-                <p className="text-xl font-bold text-white">{team.wins}</p>
+                <p className="text-xl font-bold text-foreground">{team.wins}</p>
               </div>
               <div className="bg-background/50 rounded p-3 border border-border/50">
                 <p className="text-xs text-muted-foreground">Points</p>
-                <p className="text-xl font-bold text-white">{team.points}</p>
+                <p className="text-xl font-bold text-foreground">{team.points}</p>
               </div>
               <div className="bg-background/50 rounded p-3 border border-border/50">
                 <p className="text-xs text-muted-foreground">GD</p>
-                <p className="text-xl font-bold text-white">{team.goalsDifference}</p>
+                <p className="text-xl font-bold text-foreground">{team.goalsDifference}</p>
               </div>
             </div>
 

@@ -12,7 +12,7 @@ export default function HistoryPage() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
               Tournament <span className="text-accent">History</span>
             </h1>
             <p className="text-lg text-muted-foreground">
@@ -31,7 +31,7 @@ export default function HistoryPage() {
                 {tournamentHistory.map((season, index) => (
                   <div key={season.year} className={`relative ${index % 2 === 0 ? 'md:ml-auto md:pl-8' : 'md:mr-auto md:pr-8'} md:w-1/2`}>
                     {/* Timeline Dot */}
-                    <div className="absolute left-0 top-4 w-12 h-12 bg-background border-4 border-accent rounded-full flex items-center justify-center text-white font-bold md:left-1/2 md:-translate-x-1/2">
+                    <div className="absolute left-0 top-4 w-12 h-12 bg-background border-4 border-accent rounded-full flex items-center justify-center text-foreground font-bold md:left-1/2 md:-translate-x-1/2">
                       {season.year % 100}
                     </div>
 
@@ -42,13 +42,13 @@ export default function HistoryPage() {
                       <div className="space-y-4">
                         <div>
                           <p className="text-muted-foreground text-sm mb-1">Champion</p>
-                          <p className="text-xl font-bold text-white">{season.champion}</p>
+                          <p className="text-xl font-bold text-foreground">{season.champion}</p>
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                           <div>
                             <p className="text-muted-foreground text-sm mb-1">Runner-Up</p>
-                            <p className="text-sm font-semibold text-white">{season.runnerUp}</p>
+                            <p className="text-sm font-semibold text-foreground">{season.runnerUp}</p>
                           </div>
                           <div>
                             <p className="text-muted-foreground text-sm mb-1">Matches</p>

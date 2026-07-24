@@ -15,7 +15,7 @@ export default function FixturesPage() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
               Upcoming <span className="text-accent">Fixtures</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">

@@ -1,6 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import { getIcon } from '@/lib/icons';
+import { Circle, Shield, Target, Hand } from 'lucide-react';
+
+const getPositionIcon = (pos) => {
+  switch (pos) {
+    case 'Forward': return <Circle className="w-6 h-6 text-accent" />;
+    case 'Goalkeeper': return <Hand className="w-6 h-6 text-accent" />;
+    case 'Defender': return <Shield className="w-6 h-6 text-accent" />;
+    case 'Midfielder': return <Target className="w-6 h-6 text-accent" />;
+    default: return <Circle className="w-6 h-6 text-accent" />;
+  }
+};
 
 export default function PlayerCard({ player, teamId, teamName }) {
   const playerUrl = `/players/${player.id}`;
@@ -14,12 +26,12 @@ export default function PlayerCard({ player, teamId, teamName }) {
             <div className="w-12 h-12 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center">
               <span className="text-lg font-bold text-accent">{player.number}</span>
             </div>
-            <span className="text-2xl">{player.position === 'Forward' ? '⚽' : player.position === 'Goalkeeper' ? '🧤' : player.position === 'Defender' ? '🛡️' : '🎯'}</span>
+            <span className="text-2xl">{getPositionIcon(player.position)}</span>
           </div>
 
           {/* Player Info */}
           <div className="mb-4">
-            <h3 className="text-lg font-bold text-white group-hover:text-accent transition-colors">
+            <h3 className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">
               {player.name}
             </h3>
             <p className="text-sm text-muted-foreground">{player.position}</p>

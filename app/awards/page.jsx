@@ -3,6 +3,7 @@
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { awards } from '@/lib/mock-data';
+import { getIcon } from '@/lib/icons';
 
 export default function AwardsPage() {
   return (
@@ -12,7 +13,7 @@ export default function AwardsPage() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
               Tournament <span className="text-accent">Awards</span>
             </h1>
             <p className="text-lg text-muted-foreground">
@@ -28,8 +29,8 @@ export default function AwardsPage() {
                 className={`group cursor-pointer bg-gradient-to-br ${award.color} rounded-lg p-8 text-white hover:shadow-2xl transition-all transform hover:-translate-y-2`}
               >
                 {/* Award Icon */}
-                <div className="text-7xl mb-6 transform group-hover:scale-110 transition-transform">
-                  {award.logo}
+                <div className="flex justify-center mb-6 transform group-hover:scale-110 transition-transform text-white">
+                  {getIcon(award.logo, { className: "w-12 h-12" })}
                 </div>
 
                 {/* Award Title */}
@@ -53,7 +54,7 @@ export default function AwardsPage() {
 
           {/* Additional Info Section */}
           <div className="mt-16 bg-gradient-to-r from-accent/20 to-primary/20 border border-accent/30 rounded-lg p-8 text-center">
-            <h3 className="text-2xl font-bold text-white mb-4">How Awards Are Determined</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-4">How Awards Are Determined</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Awards are determined by a comprehensive rating system that considers goals, assists, saves, defensive actions, and team performance. Additional honors are given for outstanding individual performances and tournament achievements.
             </p>

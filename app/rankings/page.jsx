@@ -43,7 +43,7 @@ export default function RankingsPage() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
               Player <span className="text-accent">Rankings</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
@@ -59,8 +59,8 @@ export default function RankingsPage() {
                 onClick={() => setCategory(cat)}
                 className={`px-4 py-2 rounded-lg font-semibold transition-all ${
                   category === cat
-                    ? 'bg-accent text-white'
-                    : 'bg-secondary text-muted-foreground hover:text-white'
+                    ? 'bg-accent text-accent-foreground'
+                    : 'bg-secondary text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {categoryInfo[cat].title}
@@ -70,7 +70,7 @@ export default function RankingsPage() {
 
           {/* Current Category Info */}
           <div className="mb-8 p-4 bg-accent/10 border border-accent/30 rounded-lg">
-            <h2 className="text-2xl font-bold text-white mb-1">{info.title}</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-1">{info.title}</h2>
             <p className="text-muted-foreground">{info.description}</p>
           </div>
 

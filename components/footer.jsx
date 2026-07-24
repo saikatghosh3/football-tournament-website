@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { contactInfo } from '@/lib/mock-data';
+import { CircleDot, Globe, Camera } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -12,8 +13,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <div>
-            <h3 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
-              <span>⚽</span> Community Football
+            <h3 className="text-2xl font-bold text-foreground mb-2 flex items-center gap-2">
+              <CircleDot className="w-6 h-6 text-accent" /> Community Football
             </h3>
             <p className="text-muted-foreground text-sm">
               Where Passion Meets Victory. Join the ultimate community football tournament.
@@ -22,7 +23,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-white mb-4">Quick Links</h4>
+            <h4 className="font-bold text-foreground mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/teams" className="text-muted-foreground hover:text-accent transition-colors">
@@ -49,7 +50,7 @@ export default function Footer() {
 
           {/* Info Links */}
           <div>
-            <h4 className="font-bold text-white mb-4">More</h4>
+            <h4 className="font-bold text-foreground mb-4">More</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/awards" className="text-muted-foreground hover:text-accent transition-colors">
@@ -76,7 +77,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-bold text-white mb-4">Contact</h4>
+            <h4 className="font-bold text-foreground mb-4">Contact</h4>
             <p className="text-muted-foreground text-sm mb-2">
               <a href={`tel:${contactInfo.phone}`} className="hover:text-accent transition-colors">
                 {contactInfo.phone}
@@ -95,7 +96,7 @@ export default function Footer() {
                 className="w-8 h-8 rounded-full bg-accent/20 border border-accent/50 flex items-center justify-center text-accent hover:bg-accent/40 transition-colors"
                 aria-label="Facebook"
               >
-                f
+                <Globe className="w-4 h-4" />
               </a>
               <a
                 href={contactInfo.instagram}
@@ -104,7 +105,7 @@ export default function Footer() {
                 className="w-8 h-8 rounded-full bg-accent/20 border border-accent/50 flex items-center justify-center text-accent hover:bg-accent/40 transition-colors"
                 aria-label="Instagram"
               >
-                📷
+                <Camera className="w-4 h-4" />
               </a>
             </div>
           </div>

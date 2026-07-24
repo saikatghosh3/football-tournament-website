@@ -4,6 +4,7 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Link from 'next/link';
 import { matchResults, teams } from '@/lib/mock-data';
+import { getIcon } from '@/lib/icons';
 
 export default function ResultsPage() {
   return (
@@ -13,7 +14,7 @@ export default function ResultsPage() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
               Match <span className="text-accent">Results</span>
             </h1>
             <p className="text-lg text-muted-foreground">
@@ -41,7 +42,7 @@ export default function ResultsPage() {
                         {/* Home Team */}
                         <div className="flex-1 text-center md:text-right">
                           <div className="flex items-center gap-3 justify-center md:justify-end mb-2">
-                            <span className="text-4xl">{homeTeam?.logo}</span>
+                            <div className="w-10 h-10 flex items-center justify-center">{getIcon(homeTeam?.logo, { className: "w-8 h-8 text-accent" })}</div>
                             <span className="text-lg text-muted-foreground">{homeTeam?.name}</span>
                           </div>
                         </div>
@@ -49,12 +50,12 @@ export default function ResultsPage() {
                         {/* Score */}
                         <div className="flex items-center gap-6">
                           <div className="text-center">
-                            <p className="text-5xl font-bold text-white">{match.homeScore}</p>
+                            <p className="text-5xl font-bold text-foreground">{match.homeScore}</p>
                             <p className="text-xs text-muted-foreground mt-1">Goals</p>
                           </div>
                           <div className="text-center text-muted-foreground font-semibold">vs</div>
                           <div className="text-center">
-                            <p className="text-5xl font-bold text-white">{match.awayScore}</p>
+                            <p className="text-5xl font-bold text-foreground">{match.awayScore}</p>
                             <p className="text-xs text-muted-foreground mt-1">Goals</p>
                           </div>
                         </div>
@@ -63,7 +64,7 @@ export default function ResultsPage() {
                         <div className="flex-1 text-center md:text-left">
                           <div className="flex items-center gap-3 justify-center md:justify-start">
                             <span className="text-lg text-muted-foreground">{awayTeam?.name}</span>
-                            <span className="text-4xl">{awayTeam?.logo}</span>
+                            <div className="w-10 h-10 flex items-center justify-center">{getIcon(awayTeam?.logo, { className: "w-8 h-8 text-accent" })}</div>
                           </div>
                         </div>
                       </div>

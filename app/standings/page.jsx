@@ -4,6 +4,8 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Link from 'next/link';
 import { teams } from '@/lib/mock-data';
+import { Crown } from 'lucide-react';
+import { getIcon } from '@/lib/icons';
 
 export default function StandingsPage() {
   const sortedTeams = [...teams].sort((a, b) => {
@@ -18,7 +20,7 @@ export default function StandingsPage() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
               League <span className="text-accent">Standings</span>
             </h1>
             <p className="text-lg text-muted-foreground">
@@ -48,14 +50,14 @@ export default function StandingsPage() {
                       key={team.id}
                       className="border-b border-border/30 hover:bg-background/50 transition-colors"
                     >
-                      <td className="px-4 py-4 text-white font-bold">
+                      <td className="px-4 py-4 text-foreground font-bold">
                         {index + 1}
-                        {index === 0 && <span className="text-accent ml-2">👑</span>}
+                        {index === 0 && <Crown className="w-4 h-4 text-accent inline ml-2" />}
                       </td>
                       <td className="px-4 py-4">
                         <Link href={`/teams/${team.id}`} className="flex items-center gap-3 hover:text-accent transition-colors">
-                          <span className="text-2xl">{team.logo}</span>
-                          <span className="text-white font-semibold">{team.name}</span>
+                          <div className="w-8 h-8 flex items-center justify-center">{getIcon(team.logo, { className: "w-5 h-5 text-accent" })}</div>
+                          <span className="text-foreground font-semibold">{team.name}</span>
                         </Link>
                       </td>
                       <td className="px-4 py-4 text-center text-muted-foreground">
@@ -79,19 +81,19 @@ export default function StandingsPage() {
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="bg-gradient-to-br from-secondary to-background border border-border rounded-lg p-4">
               <p className="text-muted-foreground text-sm mb-1">P</p>
-              <p className="text-white font-bold">Played</p>
+              <p className="text-foreground font-bold">Played</p>
             </div>
             <div className="bg-gradient-to-br from-secondary to-background border border-border rounded-lg p-4">
               <p className="text-muted-foreground text-sm mb-1">W</p>
-              <p className="text-white font-bold">Wins</p>
+              <p className="text-foreground font-bold">Wins</p>
             </div>
             <div className="bg-gradient-to-br from-secondary to-background border border-border rounded-lg p-4">
               <p className="text-muted-foreground text-sm mb-1">D</p>
-              <p className="text-white font-bold">Draws</p>
+              <p className="text-foreground font-bold">Draws</p>
             </div>
             <div className="bg-gradient-to-br from-secondary to-background border border-border rounded-lg p-4">
               <p className="text-muted-foreground text-sm mb-1">GD</p>
-              <p className="text-white font-bold">Goal Difference</p>
+              <p className="text-foreground font-bold">Goal Difference</p>
             </div>
           </div>
         </div>
