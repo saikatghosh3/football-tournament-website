@@ -17,10 +17,16 @@ export default function Home() {
       <Header />
       <main className="min-h-screen">
         {/* Hero Section */}
-        <section className="relative pt-20 pb-32 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-background opacity-40"></div>
-          <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+        <section className="relative pt-20 pb-32 overflow-hidden min-h-[520px]">
+          <div className="absolute inset-0">
+            <img
+              src="/images/hero-bg.gif"
+              alt=""
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-background/30"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40"></div>
+          </div>
 
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl">
